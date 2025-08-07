@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Info – Multilingual</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background-color: #f1f1f1;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    select {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.5rem;
+    }
+    .info {
+      margin-top: 1.5rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Product Packaging Details</h2>
+    <label for="lang">Choose Language:</label>
+    <select id="lang" onchange="setLanguage()">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="bn">Bengali</option>
+      <option value="ta">Tamil</option>
+      <option value="gu">Gujarati</option>
+    </select>
+    <div class="info" id="info"></div>
+  </div>
+
+  <script>
+    const data = {
+      en: `
+        <strong>Features:</strong><br>
+        - Termite resistant<br>
+        - High coverage<br>
+        - Fast setting<br>
+        - Waterproof<br><br>
+        <strong>Applications:</strong><br>
+        - Wood to laminate<br>
+        - Finger jointing<br>
+        - Laminating applications (hot press, cold press and roller press)<br>
+        - Fast setting applications<br><br>
+        <strong>How to apply:</strong><br>
+        - Substrate should be clean and free of any dust particle<br>
+        - Spread the adhesive evenly on entire surface<br>
+        - Apply uniform pressure thoroughly<br>
+        - Store in cool and dry place
+      `,
+      hi: `
+        <strong>विशेषताएँ:</strong><br>
+        - दीमक प्रतिरोधी<br>
+        - उच्च कवरेज<br>
+        - तेजी से सेट होने वाला<br>
+        - जलरोधक<br><br>
+        <strong>अनुप्रयोग:</strong><br>
+        - लकड़ी से लेमिनेट तक<br>
+        - फिंगर जॉइंटिंग<br>
+        - लेमिनेशन अनुप्रयोग (हॉट प्रेस, कोल्ड प्रेस और रोलर प्रेस)<br>
+        - तेजी से सेट होने वाले अनुप्रयोग<br><br>
+        <strong>कैसे लगाएं:</strong><br>
+        - सतह को साफ और धूल रहित रखें<br>
+        - चिपकने वाला पदार्थ पूरे क्षेत्र में समान रूप से फैलाएं<br>
+        - अच्छी तरह से समान दबाव डालें<br>
+        - ठंडी और सूखी जगह पर स्टोर करें
+      `,
+      bn: `
+        <strong>বৈশিষ্ট্য:</strong><br>
+        - দিমক প্রতিরোধী<br>
+        - উচ্চ কভারেজ<br>
+        - দ্রুত সেট হওয়া<br>
+        - জলরোধী<br><br>
+        <strong>প্রয়োগ:</strong><br>
+        - কাঠ থেকে ল্যামিনেট<br>
+        - ফিঙ্গার জয়েন্টিং<br>
+        - ল্যামিনেশন অ্যাপ্লিকেশন (হট প্রেস, কোল্ড প্রেস এবং রোলার প্রেস)<br>
+        - দ্রুত সেটিং অ্যাপ্লিকেশন<br><br>
+        <strong>প্রয়োগের পদ্ধতি:</strong><br>
+        - পৃষ্ঠটি পরিষ্কার এবং ধূলিমুক্ত হওয়া উচিত<br>
+        - আঠা সমানভাবে প্রয়োগ করুন<br>
+        - সমান চাপ প্রয়োগ করুন<br>
+        - ঠান্ডা ও শুষ্ক জায়গায় সংরক্ষণ করুন
+      `,
+      ta: `
+        <strong>விசேஷங்கள்:</strong><br>
+        - வெங்காச்சி எதிர்ப்பு<br>
+        - அதிகமான கவர்<br>
+        - விரைவில் உறைதல்<br>
+        - நீர்க்கடிமை<br><br>
+        <strong>பயன்பாடுகள்:</strong><br>
+        - மரம் மற்றும் லமினேட்<br>
+        - விரல் இணைப்பு<br>
+        - லேமினேஷன் பயன்பாடுகள் (ஹாட் பிரஸ், கோல்ட் பிரஸ் மற்றும் ரோலர் பிரஸ்)<br>
+        - விரைவில் உறையும் பயன்பாடுகள்<br><br>
+        <strong>எப்படி பயன்படுத்துவது:</strong><br>
+        - மேற்பரப்பை தூசின்றி சுத்தமாக வைத்திருக்க வேண்டும்<br>
+        - ஒட்டும் பொருளை சமமாகப் பரப்பவும்<br>
+        - சமமான அழுத்தத்தைப் பயன்படுத்தவும்<br>
+        - குளிர்ச்சி மற்றும் உலர்ந்த இடத்தில் வைத்திருங்கள்
+      `,
+      gu: `
+        <strong>વિશેષતાઓ:</strong><br>
+        - દીમક પ્રતિરોધક<br>
+        - ઊંચી આવરણ ક્ષમતા<br>
+        - ઝડપી સેટિંગ<br>
+        - વોટરપ્રૂફ<br><br>
+        <strong>અરજીઓ:</strong><br>
+        - લાકડુંથી લેમિનેટ<br>
+        - ફિંગર જોડાણ<br>
+        - લેમિનેટિંગ એપ્લિકેશનો (હોટ પ્રેસ, કોલ્ડ પ્રેસ અને રોલર પ્રેસ)<br>
+        - ઝડપી સેટિંગ એપ્લિકેશનો<br><br>
+        <strong>કેવી રીતે લાગુ કરવું:</strong><br>
+        - સપાટી સ્વચ્છ અને ધૂળરહિત હોવી જોઈએ<br>
+        - ચોંટાવા માટેનું પદાર્થ સમગ્ર સપાટી પર સમરૂપ રીતે ફેલાવો<br>
+        - સમારંભ દબાણ લાગુ કરો<br>
+        - ઠંડા અને શુષ્ક સ્થળે સ્ટોર કરો
+      `
+    };
+
+    function setLanguage() {
+      const lang = document.getElementById("lang").value;
+      document.getElementById("info").innerHTML = data[lang];
+    }
+
+    // Default load
+    setLanguage();
+  </script>
+</body>
+</html>
